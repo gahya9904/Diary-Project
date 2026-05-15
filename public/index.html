@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>심연의 일기 | 당신의 마음을 읽는 AI 감정 일기</title>
+    <meta name="description" content="사용자의 일기를 분석하여 감정 변화를 시각화하고 위로의 메시지를 전하는 감성 일기 분석 서비스입니다.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="background-vignette"></div>
+
+    <nav class="side-nav">
+        <div class="logo">
+            <span class="logo-text">DEEP DIARY</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-link active" id="link-home">Home</a></li>
+            <li><a href="#write" class="nav-link" id="link-write">Write</a></li>
+            <li><a href="#result" class="nav-link" id="link-result">Insight</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-wrapper">
+        <!-- Home Section -->
+        <section id="home-section" class="page-section active">
+            <div class="hero-content">
+                <h2 class="subtitle">Emotional Journey</h2>
+                <h1 class="main-title">오늘 하루, 당신의 마음은 어떤가요?</h1>
+                <p class="hero-description">말하지 못한 감정들을 이곳에 남겨보세요. AI가 당신의 깊은 속마음을 읽어드립니다.</p>
+                <button class="btn btn-primary" onclick="showSection('write')">시작하기</button>
+            </div>
+        </section>
+
+        <!-- Write Section -->
+        <section id="write-section" class="page-section">
+            <div class="write-container">
+                <h2 class="section-title">기록의 시간</h2>
+                <p class="section-subtitle">당신의 오늘을 자유롭게 적어주세요. (최소 10자)</p>
+                
+                <div class="input-wrapper">
+                    <textarea id="diary-input" placeholder="오늘 어떤 일이 있었나요? 어떤 감정을 느끼셨나요?"></textarea>
+                    <div class="char-count"><span id="current-char-count">0</span>자</div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="showSection('home')">돌아가기</button>
+                    <button id="submit-btn" class="btn btn-primary">분석하기</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Section -->
+        <section id="result-section" class="page-section">
+            <div class="result-container">
+                <div class="result-header">
+                    <h2 class="section-title">당신의 감정 조각들</h2>
+                    <div id="keywords-container" class="keywords">
+                        <!-- Keywords will be injected here -->
+                    </div>
+                </div>
+
+                <div class="result-grid">
+                    <div class="result-card chart-card">
+                        <h3>감정의 물결</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="emotionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="result-card summary-card">
+                        <h3>오늘의 요약</h3>
+                        <p id="summary-text" class="summary-content"></p>
+                    </div>
+
+                    <div class="result-card message-card">
+                        <h3>당신에게 전하는 말</h3>
+                        <p id="comfort-message" class="comfort-text"></p>
+                    </div>
+                </div>
+
+                <div class="result-footer">
+                    <button class="btn btn-secondary" onclick="showSection('write')">새 일기 작성</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loader"></div>
+        <p>AI가 당신의 마음을 분석하고 있습니다...</p>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
